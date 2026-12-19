@@ -5,8 +5,9 @@ export const emailServiceSendEmailOptionsSchema = z.object({
         name: z.string(),
         email: z.string().email()
     }),
-    templateId: z.number(),
-    params: z.object({}).passthrough().optional()
+    subject: z.string(),
+    html: z.string(),
+    scheduledAt: z.string().optional()
 })
 
 export type ISendEmailServiceOptions = z.infer<typeof emailServiceSendEmailOptionsSchema>

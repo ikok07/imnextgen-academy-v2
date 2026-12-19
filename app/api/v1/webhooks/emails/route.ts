@@ -42,29 +42,46 @@ export async function POST(req: Request) {
         }
 
         const locale = user.unsafeMetadata.locale as string | undefined ?? "en";
+        const isBg = locale === "bg";
 
         switch (parsedBody.data.slug) {
-            case "verification_code":
-                await sendOtpCodeEmail({
-                    to: parsedBody.data.to_email_address,
-                    templateId: locale === "bg" ? +process.env.BREVO_OTP_EMAIL_ID_BG! : +process.env.BREVO_OTP_EMAIL_ID_EN!,
-                    data: parsedBody.data.data
+            case "verification_code": {
+                const {data: parsedData, error: emailDataError} = sendOtpEmailDataSchema.safeParse(parsedBody.data.data);
+                if (emailDataError) {
+                    console.error(emailDataError)
+                    return NextResponse.json({status: "fail", error: "Invalid email data!"}, {status: 400});
+                }
+                await getInjection("ISendEmailUseCase")({
+                    to: {name: "user", email: parsedBody.data.to_email_address},
+                    subject: isBg ? "Вашият код за потвърждение" : "Your verification code",
+                    html: isBg
+                        ? `<h2>Вашият код за потвърждение</h2><p>Вашият код е: <strong>${parsedData.otp_code}</strong></p><p>Кодът е валиден за ограничено време.</p>`
+                        : `<h2>Your verification code</h2><p>Your code is: <strong>${parsedData.otp_code}</strong></p><p>This code is valid for a limited time.</p>`
                 });
                 break;
-            case "reset_password_code":
-                await sendOtpCodeEmail({
-                    to: parsedBody.data.to_email_address,
-                    templateId: locale === "bg" ? +process.env.BREVO_RESET_PASSWORD_EMAIL_ID_BG! : +process.env.BREVO_RESET_PASSWORD_EMAIL_ID_EN!,
-                    data: parsedBody.data.data
+            }
+            case "reset_password_code": {
+                const {data: parsedData, error: emailDataError} = sendOtpEmailDataSchema.safeParse(parsedBody.data.data);
+                if (emailDataError) {
+                    console.error(emailDataError)
+                    return NextResponse.json({status: "fail", error: "Invalid email data!"}, {status: 400});
+                }
+                await getInjection("ISendEmailUseCase")({
+                    to: {name: "user", email: parsedBody.data.to_email_address},
+                    subject: isBg ? "Код за нулиране на парола" : "Password reset code",
+                    html: isBg
+                        ? `<h2>Код за нулиране на парола</h2><p>Вашият код е: <strong>${parsedData.otp_code}</strong></p><p>Ако не сте заявили нулиране на парола, игнорирайте този имейл.</p>`
+                        : `<h2>Password reset code</h2><p>Your code is: <strong>${parsedData.otp_code}</strong></p><p>If you did not request a password reset, please ignore this email.</p>`
                 });
                 break;
+            }
             case "password_changed":
                 await getInjection("ISendEmailUseCase")({
-                    to: {
-                        name: "user",
-                        email: parsedBody.data.to_email_address
-                    },
-                    templateId: locale === "bg" ? +process.env.BREVO_PASSWORD_CHANGED_EMAIL_ID_BG! : +process.env.BREVO_PASSWORD_CHANGED_EMAIL_ID_EN!,
+                    to: {name: "user", email: parsedBody.data.to_email_address},
+                    subject: isBg ? "Паролата ви беше променена" : "Your password was changed",
+                    html: isBg
+                        ? `<h2>Паролата ви беше променена</h2><p>Паролата за вашия акаунт беше успешно променена.</p><p>Ако не сте извършили тази промяна, моля свържете се с нас незабавно.</p>`
+                        : `<h2>Your password was changed</h2><p>The password for your account has been successfully changed.</p><p>If you did not make this change, please contact us immediately.</p>`
                 });
                 break;
         }
@@ -74,23 +91,4 @@ export async function POST(req: Request) {
         console.error(e);
         return NextResponse.json({status: "fail", error: "Something went wrong!"}, {status: 500})
     }
-}
-
-async function sendOtpCodeEmail({data, to, templateId}: {data: object, to: string, templateId: number}) {
-    const {data: parsedData, error: emailDataError} = sendOtpEmailDataSchema.safeParse(data);
-    if (emailDataError) {
-        console.error(emailDataError)
-        return NextResponse.json({status: "fail", error: "Invalid email data!"}, {status: 400});
-    }
-
-    await getInjection("ISendEmailUseCase")({
-        to: {
-            name: "user",
-            email: to
-        },
-        templateId: templateId,
-        params: {
-            "OTP_CODE": parsedData.otp_code
-        }
-    });
 }

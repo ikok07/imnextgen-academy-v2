@@ -1,16 +1,14 @@
-import {BrevoEmailService} from "@/src/infrastructure/services/emails/brevo-email.service";
+import {ResendEmailService} from "@/src/infrastructure/services/emails/resend-email.service";
 import {ISendEmailUseCase} from "@/src/application/use-cases/email/send-confirm-email.use-case";
 
 export const EMAIL_SYMBOLS = {
-    BrevoEmailService: Symbol.for("BrevoEmailService"),
+    EmailService: Symbol.for("EmailService"),
 
     ISendEmailUseCase: Symbol.for("ISendEmailUseCase"),
 }
 
 export interface EMAIL_RETURN_TYPES {
-    BrevoEmailService: BrevoEmailService,
+    EmailService: ResendEmailService,
 
     ISendEmailUseCase: ISendEmailUseCase
 }
-
-

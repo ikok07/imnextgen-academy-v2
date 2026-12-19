@@ -13,7 +13,7 @@ const PROCESSORS = [
     {name: "Vercel", purpose: "Хостинг на сайта", data: "Технически лог данни, IP адрес", policy: "https://vercel.com/legal/privacy-policy"},
     {name: "Mux", purpose: "Съхранение и възпроизвеждане на видеата", data: "Технически данни за възпроизвеждането", policy: "https://www.mux.com/privacy"},
     {name: "Cloudflare R2", purpose: "Съхранение на файлове и ресурси към уроците", data: "Качените файлове", policy: "https://www.cloudflare.com/privacypolicy/"},
-    {name: "Brevo", purpose: "Изпращане на имейли, свързани с услугата", data: "Име и имейл адрес", policy: "https://www.brevo.com/legal/privacypolicy/"},
+    {name: "Resend", purpose: "Изпращане на имейли, свързани с услугата", data: "Име и имейл адрес", policy: "https://resend.com/legal/privacy-policy"},
     {name: "Stripe", purpose: "Обработка на плащания с карта", data: "Данни за плащането", policy: "https://stripe.com/privacy"},
     {name: "Google", purpose: "Календар за срещите с ментор", data: "Имейл и час на срещата", policy: "https://policies.google.com/privacy"}
 ];

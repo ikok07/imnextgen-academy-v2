@@ -47,12 +47,8 @@ export async function POST(req: Request) {
                     email: profile.email,
                     name: profile.name
                 },
-                templateId: +process.env.BREVO_NEW_CUSTOMER_EMAIL_ID_BG!,
-                params: {
-                    "NAME": newProfile.name,
-                    "EMAIL": newProfile.email,
-                    "PHONE": newProfile.phone
-                }
+                subject: "Нов клиент се регистрира",
+                html: `<h2>Нов клиент се регистрира</h2><p><strong>Име:</strong> ${newProfile.name}</p><p><strong>Имейл:</strong> ${newProfile.email}</p><p><strong>Телефон:</strong> ${newProfile.phone}</p>`
             })
         }
 
