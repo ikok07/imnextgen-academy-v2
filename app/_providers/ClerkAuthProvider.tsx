@@ -6,6 +6,17 @@ import {dark} from "@clerk/themes";
 import {ClerkProvider} from "@clerk/nextjs";
 import {useTheme} from "next-themes";
 
+// The application name stored in Clerk is still the old brand, so the texts get the name from here.
+function withAppName<T>(value: T): T {
+    if (typeof value === "string") return value.replaceAll("{{applicationName}}", "MG Academy") as T;
+    if (value && typeof value === "object") {
+        return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, withAppName(inner)])) as T;
+    }
+    return value;
+}
+
+const localizations = {bg: withAppName(bgBG), en: withAppName(enUS)};
+
 type ClerkAuthProviderProps = {
     locale: string,
     children: ReactNode
@@ -16,7 +27,7 @@ export default function ClerkAuthProvider({children, locale}: ClerkAuthProviderP
     const {resolvedTheme} = useTheme();
 
     return <ClerkProvider
-        localization={locale === "bg" ? bgBG : enUS}
+        localization={locale === "bg" ? localizations.bg : localizations.en}
         appearance={{
             baseTheme: resolvedTheme === "dark" ? dark : undefined,
             variables: {
