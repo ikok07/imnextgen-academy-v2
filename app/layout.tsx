@@ -11,30 +11,23 @@ import { Toaster } from "@/app/_components/ui/shadcn/sonner";
 import {Inter} from "next/font/google"
 
 export const metadata: Metadata = {
-    title: "I&M NextGen Academy — Без повече притеснения за работа",
-    description: "Научи Как да Станеш IT Специалист с Умения като за 5+ Години Опит с I&M NextGen Academy (стъпка по стъпка), БЕЗ Предишен Опит и БЕЗ Скъпи Курсове!",
+    title: "MG Academy — Без повече притеснения за работа",
+    description: "Научи Как да Станеш IT Специалист с Умения като за 5+ Години Опит с MG Academy (стъпка по стъпка), БЕЗ Предишен Опит и БЕЗ Скъпи Курсове!",
     openGraph: {
-        title: `I&M NextGen Academy — Без повече притеснения за работа`,
-        description: "Научи Как да Станеш IT Специалист с Умения като за 5+ Години Опит с I&M NextGen Academy (стъпка по стъпка), БЕЗ Предишен Опит и БЕЗ Скъпи Курсове!",
+        title: `MG Academy — Без повече притеснения за работа`,
+        description: "Научи Как да Станеш IT Специалист с Умения като за 5+ Години Опит с MG Academy (стъпка по стъпка), БЕЗ Предишен Опит и БЕЗ Скъпи Курсове!",
         url: process.env.NEXT_PUBLIC_BASE_URL,
-        siteName: "I&M NextGen Academy",
-        images: ["/banner.jpg"],
+        siteName: "MG Academy",
+        images: ["/banner.svg"],
         locale: "bg_BG",
         type: "website"
     },
     icons: {
       icon: [
-          {
-              media: "(prefers-color-scheme: light)",
-              url: "/favicon.svg",
-              href: "/favicon.svg"
-          },
-          {
-              media: "(prefers-color-scheme: dark)",
-              url: "/favicon-dark.svg",
-              href: "/favicon-dark.svg"
-          }
-      ]
+          { url: "/favicon.png", href: "/favicon.png", type: "image/png" }
+      ],
+      apple: "/favicon.png",
+      shortcut: "/favicon.png"
     }
 };
 

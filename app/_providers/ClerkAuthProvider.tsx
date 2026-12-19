@@ -20,10 +20,10 @@ export default function ClerkAuthProvider({children, locale}: ClerkAuthProviderP
         appearance={{
             baseTheme: resolvedTheme === "dark" ? dark : undefined,
             variables: {
-                colorPrimary: "#825dff"
+                colorPrimary: "#f59e0b"
             },
             layout: {
-                logoImageUrl: resolvedTheme === "dark" ? "/logo-dark.png" : "/logo.png",
+                logoImageUrl: resolvedTheme === "dark" ? "/logo-white.svg" : "/logo.svg",
                 privacyPageUrl: "/",
             },
             elements: {

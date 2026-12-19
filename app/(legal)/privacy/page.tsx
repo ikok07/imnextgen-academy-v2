@@ -2,8 +2,8 @@ import type {Metadata} from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Политика за поверителност | I&M NextGen Academy",
-    description: "Какви лични данни събира I&M NextGen Academy, защо ги обработва, на кого ги предоставя и какви права имаш.",
+    title: "Политика за поверителност | MG Academy",
+    description: "Какви лични данни събира MG Academy, защо ги обработва, на кого ги предоставя и какви права имаш.",
     alternates: {canonical: "/privacy"}
 };
 
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         <p className="lead">Последна актуализация: 11 септември 2026 г.</p>
 
         <p>
-            Тази страница обяснява какви лични данни събираме, когато ползваш I&M NextGen Academy,
+            Тази страница обяснява какви лични данни събираме, когато ползваш MG Academy,
             защо ги обработваме, на кого ги предоставяме и какво можеш да поискаш от нас.
             Написана е на разбираем език нарочно.
         </p>
@@ -32,11 +32,11 @@ export default function PrivacyPage() {
         <h2>1. Кой обработва данните ти</h2>
         <p>
             Данните се обработват от екипа, който поддържа платформата{" "}
-            <strong>I&M NextGen Academy</strong> на адрес academy.imnextgen.bg.
+            <strong>MG Academy</strong> на адрес academy.mgenterprise.bg.
         </p>
         <p>
             За всичко, свързано с личните ти данни — въпроси, достъп, коригиране или изтриване —
-            пиши на <a href="mailto:contact@imnextgen.bg">contact@imnextgen.bg</a>.
+            пиши на <a href="mailto:contact@mgenterprise.bg">contact@mgenterprise.bg</a>.
         </p>
 
         <h2>2. Какви данни събираме</h2>
@@ -114,7 +114,7 @@ export default function PrivacyPage() {
             <li>да оттеглиш съгласието си по всяко време, без това да засяга обработването преди оттеглянето.</li>
         </ul>
         <p>
-            Пиши на <a href="mailto:contact@imnextgen.bg">contact@imnextgen.bg</a> и ще отговорим
+            Пиши на <a href="mailto:contact@mgenterprise.bg">contact@mgenterprise.bg</a> и ще отговорим
             в срок до един месец.
         </p>
         <p>

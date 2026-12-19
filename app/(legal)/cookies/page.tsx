@@ -2,8 +2,8 @@ import type {Metadata} from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "Политика за бисквитки | I&M NextGen Academy",
-    description: "Кои бисквитки поставя I&M NextGen Academy, за какво служат, колко се пазят и как да ги управляваш.",
+    title: "Политика за бисквитки | MG Academy",
+    description: "Кои бисквитки поставя MG Academy, за какво служат, колко се пазят и как да ги управляваш.",
     alternates: {canonical: "/cookies"}
 };
 

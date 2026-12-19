@@ -84,7 +84,7 @@ export default function DashboardModuleVideoInfo({videoId, moduleId, title, desc
                 <DashboardModuleVideoFinishedVideoButtonSkeleton />
                 :
                 <SecondaryButton
-                    className={`${videoFinished ? "bg-main-gradient border-none text-white dark:text-white hover:from-purple-600 hover:to-cta dark:hover:from-purple-500 dark:hover:to-cta" : ""} flex-1`}
+                    className={`${videoFinished ? "bg-main-gradient border-none" : ""} flex-1`}
                     onClick={() => videoFinished ? removeFinishedVideoMethod() : onAddFinishVideo()}
                     loading={isAddingFinishedVideo || isRemovingFinishedVideo}
                 >

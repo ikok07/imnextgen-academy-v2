@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1005" fill="none" role="img" aria-label="MG Academy — Научи AI, изграждай агенти, кодирай със AI">
+  <defs>
+    <linearGradient id="bGold" x1="700" y1="0" x2="1220" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1005" fill="#ffffff"/>
+
+  <text x="960" y="490" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="280" fill="#1e293b" letter-spacing="-12">MG</text>
+  <rect x="700" y="525" width="520" height="16" fill="url(#bGold)" rx="8"/>
+  <text x="960" y="608" text-anchor="middle" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="46" fill="#1e293b" letter-spacing="14">A C A D E M Y</text>
+
+  <line x1="660" y1="700" x2="1260" y2="700" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="960" y="755" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="34" fill="#1e293b">Practical code for builders.</text>
+  <text x="960" y="800" text-anchor="middle" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="22" fill="#64748b" letter-spacing="2">HTML · CSS · JavaScript · React · Next.js</text>
+</svg>

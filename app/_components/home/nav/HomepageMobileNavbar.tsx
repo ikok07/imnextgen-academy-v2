@@ -33,7 +33,7 @@ export default function HomepageMobileNavbar() {
             )}
         >
             <div className="grid grid-cols-[1fr_auto] px-3">
-                <Image alt="I&M NextGen Academy" src="/logo.png" width={170} height={100} />
+                <Image alt="MG Academy" src="/logo.svg" width={170} height={100} />
                 <button onClick={() => setOpened(false)}><IoClose className="text-2xl text-primary/70" /></button>
             </div>
             <hr className="w-full h-[1px] bg-border my-3"/>
