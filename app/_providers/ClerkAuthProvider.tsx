@@ -27,7 +27,10 @@ export default function ClerkAuthProvider({children, locale}: ClerkAuthProviderP
                 privacyPageUrl: "/",
             },
             elements: {
-                logoImage: "h-[3rem] mb-3"
+                logoImage: "h-[3rem] mb-3",
+                // Google sign-in is hidden until the OAuth client accepts the academy.mgenterprise.bg redirect
+                socialButtonsRoot: {display: "none"},
+                dividerRow: {display: "none"}
             }
         }}
     >
